@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Desarrollo de Franquicias | 384 - Impulsores de Negocios</title>
+<link rel="icon" type="image/png" href="assets/LOGO INSTITUCIONAL TAGLINE_Mesa de trabajo 1 copia.png">
+<style>
+  :root {
+    --teal: #3b93aa;
+    --teal-light: #51C1E1;
+    --teal-dark: #2A6878;
+    --orange: #DE5737;
+    --dark: #343844;
+    --blue: #3765DD;
+    --white: #ffffff;
+    --light-bg: #f4f8fa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', sans-serif; color: var(--dark); background: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: #ffffff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 68px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .logo a { text-decoration: none; display: flex; align-items: center; }
+  .logo img { height: 36px; display: block; }
+  .logo-text { display: none; color: var(--dark); font-size: 1rem; font-weight: 900; }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: var(--dark); text-decoration: none;
+    font-size: 0.88rem; font-weight: 500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--orange) !important; color: var(--white) !important;
+    padding: 0.45rem 1.1rem; border-radius: 4px; font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: #c44a2e !important; }
+
+  /* Hamburger button */
+  .hamburger {
+    display: none; flex-direction: column; justify-content: center;
+    gap: 5px; cursor: pointer; padding: 8px;
+    background: none; border: none; z-index: 1001;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--dark); border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform-origin: center;
+  }
+  .hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed; top: 68px; left: 0; right: 0; z-index: 998;
+    background: #ffffff; border-bottom: 1px solid #e0e8ed;
+    padding: 0 5%;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+  .mobile-menu.is-open {
+    max-height: 500px;
+    padding: 1rem 5% 2rem;
+  }
+  .mobile-menu a {
+    display: block; color: var(--dark); text-decoration: none;
+    font-size: 1rem; font-weight: 500;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--teal); }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-cta {
+    margin-top: 0.8rem !important;
+    background: var(--orange) !important;
+    color: var(--white) !important;
+    text-align: center;
+    padding: 0.85rem !important;
+    border-radius: 6px;
+    font-weight: 700 !important;
+    border-bottom: none !important;
+  }
+
+  /* ── SECCIONES BASE ── */
+  section { padding: 80px 5%; }
+  .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.6rem; }
+  .section-title { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 900; color: var(--dark); line-height: 1.15; letter-spacing: -0.02em; }
+  .section-title span { color: var(--teal); }
+  .section-sub { color: #666; font-size: 1rem; line-height: 1.7; max-width: 560px; margin-top: 0.8rem; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; background: var(--white);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 5% 70px;
+    border-bottom: 1px solid #e0e8ed;
+  }
+  .hero-bg { position: absolute; right: 0; top: 0; bottom: 0; width: 52%;
+    background: radial-gradient(circle at 70% 50%, rgba(59,147,170,0.08) 0%, transparent 65%),
+                radial-gradient(circle at 90% 20%, rgba(222,87,55,0.06) 0%, transparent 40%);
+    pointer-events: none; }
+  .hero-hex { position: absolute; right: 0; top: 0; width: 50%; height: 100%; opacity: 0.04; pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 640px; }
+  .hero-tag { display: inline-block; background: var(--orange); color: var(--white); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 2px; margin-bottom: 1.5rem; }
+  .hero-content h1 { font-size: clamp(1.9rem, 4.2vw, 3.2rem); font-weight: 900; color: var(--dark); line-height: 1.1; margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+  .hero-content h1 span { color: var(--orange); }
+  .hero-content h1 em { color: var(--teal); font-style: normal; }
+  .hero-desc { color: #666; font-size: 1.05rem; line-height: 1.75; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--orange); color: var(--white); padding: 0.85rem 2rem; border-radius: 4px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: background 0.2s, transform 0.2s; display: inline-block; }
+  .btn-primary:hover { background: #c44a2e; transform: translateY(-2px); }
+  .btn-outline { border: 2px solid var(--teal); color: var(--teal); padding: 0.85rem 2rem; border-radius: 4px; font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: all 0.2s; display: inline-block; }
+  .btn-outline:hover { background: var(--teal); color: var(--white); }
+  .hero-award { display: flex; align-items: flex-start; gap: 1rem; margin-top: 2.5rem; padding: 1rem 1.4rem; background: var(--light-bg); border: 1px solid #e0e8ed; border-radius: 8px; }
+  .award-icon { font-size: 2rem; flex-shrink: 0; }
+  .hero-award p { font-size: 0.82rem; color: #666; line-height: 1.5; margin: 0; }
+  .hero-award strong { color: var(--teal-dark); display: block; font-size: 0.88rem; }
+
+  /* ── QUÉ ES ── */
+  #que-es { background: var(--white); border-top: 1px solid #e0e8ed; }
+  .que-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 3rem; }
+  .que-visual-inner { background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, var(--teal-light) 100%); border-radius: 12px; padding: 3rem 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; position: relative; overflow: hidden; min-height: 360px; justify-content: center; }
+  .que-visual-inner::before { content: '384'; position: absolute; right: -15px; bottom: -30px; font-size: 11rem; font-weight: 900; color: rgba(255,255,255,0.06); line-height: 1; }
+  .que-stat-row { display: flex; gap: 1.5rem; }
+  .que-stat { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 1.2rem 1.4rem; flex: 1; }
+  .que-stat strong { display: block; font-size: 1.8rem; font-weight: 900; color: var(--white); line-height: 1; margin-bottom: 0.3rem; }
+  .que-stat span { font-size: 0.75rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.06em; }
+  .que-pill-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+  .que-pill { background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; padding: 0.4rem 0.9rem; color: var(--white); font-size: 0.82rem; font-weight: 600; }
+  .que-pill.accent { background: var(--orange); border-color: var(--orange); }
+  .que-text p { color: #444; font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; }
+  .que-text strong { color: var(--teal-dark); }
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin: 1.2rem 0; }
+  .check-list li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.95rem; color: #444; }
+  .check-list li::before { content: '✓'; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; background: var(--teal); color: var(--white); border-radius: 50%; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── PILARES ── */
+  #pilares { background: var(--white); border-top: 1px solid #e0e8ed; }
+  #pilares .section-title { color: var(--dark); }
+  #pilares .section-sub { color: #666; }
+  .pilares-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .pilar-card { background: var(--white); border: 1px solid #e0e8ed; border-radius: 10px; padding: 2rem; transition: border-color 0.3s, background 0.3s; }
+  .pilar-card:hover { border-color: var(--teal); background: rgba(59,147,170,0.03); }
+  .pilar-top-bar { width: 40px; height: 4px; border-radius: 2px; margin-bottom: 1.2rem; }
+  .pilar-card:nth-child(1) .pilar-top-bar { background: var(--orange); }
+  .pilar-card:nth-child(2) .pilar-top-bar { background: var(--teal-light); }
+  .pilar-card:nth-child(3) .pilar-top-bar { background: #7fa3ff; }
+  .pilar-card:nth-child(4) .pilar-top-bar { background: #57D7F7; }
+  .pilar-num { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.7rem; opacity: 0.7; }
+  .pilar-card:nth-child(1) .pilar-num { color: var(--orange); }
+  .pilar-card:nth-child(2) .pilar-num { color: var(--teal); }
+  .pilar-card:nth-child(3) .pilar-num { color: #7fa3ff; }
+  .pilar-card:nth-child(4) .pilar-num { color: #57D7F7; }
+  .pilar-card h3 { font-size: 1.05rem; font-weight: 800; color: var(--dark); margin-bottom: 0.8rem; line-height: 1.3; }
+  .pilar-card p { color: #666; font-size: 0.88rem; line-height: 1.7; }
+  .pilar-card ul { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  .pilar-card ul li { color: #666; font-size: 0.86rem; padding-left: 1.2rem; position: relative; line-height: 1.5; }
+  .pilar-card:nth-child(1) ul li::before { content:'→'; position:absolute; left:0; color:var(--orange); }
+  .pilar-card:nth-child(2) ul li::before { content:'→'; position:absolute; left:0; color:var(--teal); }
+  .pilar-card:nth-child(3) ul li::before { content:'→'; position:absolute; left:0; color:#7fa3ff; }
+  .pilar-card:nth-child(4) ul li::before { content:'→'; position:absolute; left:0; color:#57D7F7; }
+
+  /* ── LATAM ── */
+  #latam { background: var(--white); border-top: 1px solid #e0e8ed; }
+  .latam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 3rem; }
+  .countries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin-top: 1.5rem; }
+  .country-chip { background: var(--light-bg); border: 1px solid #e0eaf0; border-radius: 8px; padding: 0.75rem 0.6rem; text-align: center; transition: all 0.2s; }
+  .country-chip:hover { background: var(--teal); border-color: var(--teal); }
+  .country-chip:hover .country-name { color: var(--white); }
+  .country-flag { font-size: 1.5rem; display: block; margin-bottom: 0.2rem; }
+  .country-name { font-size: 0.78rem; font-weight: 600; color: var(--dark); }
+  .latam-text p { color: #444; font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; }
+  .latam-highlight { background: linear-gradient(135deg, var(--teal-dark), var(--teal)); border-radius: 10px; padding: 1.5rem; margin-top: 1.5rem; }
+  .latam-highlight p { color: rgba(255,255,255,0.8); font-size: 0.92rem; margin: 0; }
+  .latam-highlight strong { color: var(--white); }
+
+  /* ── PROCESO ── */
+  #proceso { background: var(--white); border-top: 1px solid #e0e8ed; }
+  .proceso-timeline { margin-top: 3rem; display: flex; flex-direction: column; position: relative; }
+  .proceso-timeline::before { content: ''; position: absolute; left: 31px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--orange), var(--teal), var(--teal-light), var(--blue)); }
+  .timeline-item { display: flex; gap: 2rem; padding-bottom: 2.5rem; position: relative; }
+  .timeline-dot { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 900; color: var(--white); flex-shrink: 0; z-index: 1; box-shadow: 0 0 0 4px var(--white); }
+  .timeline-item:nth-child(1) .timeline-dot { background: var(--orange); }
+  .timeline-item:nth-child(2) .timeline-dot { background: var(--teal); }
+  .timeline-item:nth-child(3) .timeline-dot { background: var(--teal-dark); }
+  .timeline-item:nth-child(4) .timeline-dot { background: var(--blue); }
+  .timeline-item:nth-child(5) .timeline-dot { background: var(--dark); }
+  .timeline-content { background: var(--white); border-radius: 10px; padding: 1.5rem; flex: 1; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border: 1px solid #e0e8ed; margin-top: 0.5rem; }
+  .timeline-content h4 { font-size: 1rem; font-weight: 800; color: var(--dark); margin-bottom: 0.5rem; }
+  .timeline-content p { font-size: 0.88rem; color: #666; line-height: 1.65; }
+  .timeline-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.7rem; border-radius: 50px; margin-bottom: 0.6rem; }
+
+  /* ── TESTIMONIOS ── */
+  #testimonios { background: var(--white); border-top: 1px solid #e0e8ed; }
+  .testi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card { background: var(--white); border-radius: 10px; padding: 1.8rem; position: relative; border: 1px solid #e0e8ed; transition: box-shadow 0.2s; }
+  .testi-card:hover { box-shadow: 0 4px 24px rgba(59,147,170,0.12); }
+  .testi-card::before { content: '"'; font-size: 5rem; color: var(--teal); opacity: 0.12; position: absolute; top: -10px; left: 16px; line-height: 1; font-family: Georgia, serif; }
+  .testi-text { font-size: 0.92rem; color: #555; line-height: 1.75; margin-bottom: 1.2rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-author img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .testi-author .name { font-weight: 700; font-size: 0.88rem; color: var(--dark); }
+  .testi-author .company { font-size: 0.78rem; color: var(--teal); }
+
+  /* ── CLIENTES ── */
+  #clientes { background: var(--white); text-align: center; border-top: 1px solid #e0e8ed; }
+  .logos-strip { display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap; margin-top: 2.5rem; padding: 1.5rem 0; border-top: 1px solid #dde8ed; border-bottom: 1px solid #dde8ed; }
+  .logos-strip img { height: 38px; object-fit: contain; filter: grayscale(1) opacity(0.55); transition: filter 0.3s; }
+  .logos-strip img:hover { filter: grayscale(0) opacity(1); }
+
+  /* ── CTA ── */
+  #cta { background: var(--white); text-align: center; padding: 90px 5%; position: relative; overflow: hidden; border-top: 1px solid #e0e8ed; }
+  .cta-inner { position: relative; z-index: 1; }
+  #cta h2 { font-size: clamp(1.6rem, 3.5vw, 3rem); font-weight: 900; color: var(--dark); line-height: 1.15; margin-bottom: 0.8rem; }
+  #cta h2 span { color: var(--orange); }
+  #cta p { color: #666; font-size: 1.05rem; margin-bottom: 2rem; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-white { background: var(--teal); color: var(--white); padding: 1rem 2.5rem; border-radius: 4px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: all 0.2s; display: inline-block; }
+  .btn-white:hover { background: var(--teal-dark); transform: translateY(-2px); }
+  .cta-note { margin-top: 1.5rem; font-size: 0.82rem; color: #999; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--white); border-top: 1px solid #e0e8ed; padding: 40px 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer img { height: 30px; }
+  footer p { color: #666; font-size: 0.82rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: #666; text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--teal); }
+
+  /* ════════════════════════════
+     RESPONSIVE — TABLET ≤ 900px
+  ════════════════════════════ */
+  @media screen and (max-width: 900px) {
+    .nav-links { display: none !important; }
+    .hamburger { display: flex !important; }
+
+    #hero { padding: 110px 5% 60px; }
+    .hero-bg, .hero-hex { width: 100%; opacity: 0.04; }
+    .hero-content { max-width: 100%; }
+
+    .que-grid { grid-template-columns: 1fr !important; gap: 2.5rem; }
+    .latam-grid { grid-template-columns: 1fr !important; gap: 2.5rem; }
+    .pilares-grid { grid-template-columns: 1fr !important; }
+    .testi-grid { grid-template-columns: 1fr !important; }
+
+    .proceso-timeline::before { left: 28px; }
+
+    footer { flex-direction: column; text-align: center; align-items: center; }
+    .footer-links { justify-content: center; }
+  }
+
+  /* ════════════════════════════
+     RESPONSIVE — MOBILE ≤ 640px
+  ════════════════════════════ */
+  @media screen and (max-width: 640px) {
+    section { padding: 55px 5% !important; }
+
+    #hero { padding: 100px 5% 50px !important; min-height: auto; }
+    .hero-btns { flex-direction: column !important; }
+    .hero-btns a { text-align: center; width: 100%; }
+    .hero-award { flex-direction: column; gap: 0.6rem; }
+
+    .que-stat-row { flex-direction: column !important; gap: 0.8rem; }
+    .que-visual-inner { padding: 2rem 1.5rem; min-height: auto; }
+    .que-visual-inner::before { font-size: 6rem; }
+
+    .countries-grid { grid-template-columns: repeat(2, 1fr) !important; }
+
+    .timeline-item { gap: 1rem; }
+    .timeline-dot { width: 46px !important; height: 46px !important; font-size: 0.9rem; }
+    .proceso-timeline::before { left: 23px !important; }
+    .timeline-content { padding: 1rem; }
+
+    .logos-strip { gap: 1.5rem; }
+    .logos-strip img { height: 28px; }
+
+    #cta { padding: 60px 5% !important; }
+    .cta-btns { flex-direction: column !important; align-items: center; }
+    .cta-btns a { width: 100%; max-width: 320px; text-align: center; }
+  }
+
+  /* ════════════════════════════
+     RESPONSIVE — MOBILE ≤ 420px
+  ════════════════════════════ */
+  @media screen and (max-width: 420px) {
+    nav { padding: 0 4%; }
+    section { padding: 50px 4% !important; }
+
+    .section-title { font-size: 1.4rem !important; }
+    .pilar-card { padding: 1.4rem; }
+    .que-pill { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
+
+    .footer-links { flex-direction: column; gap: 0.5rem; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <a href="https://384group.online/">
+      <img src="https://384group.online/wp-content/uploads/2025/07/logo384.svg" alt="384 Impulsores de Negocios"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+      <span class="logo-text">384 Impulsores de Negocios</span>
+    </a>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#que-es">¿Qué es?</a></li>
+    <li><a href="#pilares">Servicios</a></li>
+    <li><a href="#latam">LATAM</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="https://wa.me/543518684146" class="nav-cta">Reunión gratis</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#que-es"      onclick="closeMenu()">¿Qué es?</a>
+  <a href="#pilares"     onclick="closeMenu()">Servicios</a>
+  <a href="#latam"       onclick="closeMenu()">LATAM</a>
+  <a href="#proceso"     onclick="closeMenu()">Proceso</a>
+  <a href="#testimonios" onclick="closeMenu()">Testimonios</a>
+  <a href="https://wa.me/543518684146" class="mobile-cta" onclick="closeMenu()">Reunión gratis →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-hex" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <polygon points="80,20 140,55 140,125 80,160 20,125 20,55" stroke="white" stroke-width="1"/>
+    <polygon points="200,20 260,55 260,125 200,160 140,125 140,55" stroke="white" stroke-width="1"/>
+    <polygon points="320,20 380,55 380,125 320,160 260,125 260,55" stroke="white" stroke-width="1"/>
+    <polygon points="440,20 500,55 500,125 440,160 380,125 380,55" stroke="white" stroke-width="1"/>
+    <polygon points="140,160 200,195 200,265 140,300 80,265 80,195" stroke="white" stroke-width="1"/>
+    <polygon points="260,160 320,195 320,265 260,300 200,265 200,195" stroke="white" stroke-width="1"/>
+    <polygon points="380,160 440,195 440,265 380,300 320,265 320,195" stroke="white" stroke-width="1"/>
+    <polygon points="500,160 560,195 560,265 500,300 440,265 440,195" stroke="white" stroke-width="1"/>
+    <polygon points="80,300 140,335 140,405 80,440 20,405 20,335" stroke="white" stroke-width="1"/>
+    <polygon points="200,300 260,335 260,405 200,440 140,405 140,335" stroke="white" stroke-width="1"/>
+    <polygon points="320,300 380,335 380,405 320,440 260,405 260,335" stroke="white" stroke-width="1"/>
+    <polygon points="440,300 500,335 500,405 440,440 380,405 380,335" stroke="white" stroke-width="1"/>
+    <polygon points="140,440 200,475 200,545 140,580 80,545 80,475" stroke="white" stroke-width="1"/>
+    <polygon points="260,440 320,475 320,545 260,580 200,545 200,475" stroke="white" stroke-width="1"/>
+    <polygon points="380,440 440,475 440,545 380,580 320,545 320,475" stroke="white" stroke-width="1"/>
+    <polygon points="500,440 560,475 560,545 500,580 440,545 440,475" stroke="white" stroke-width="1"/>
+    <polygon points="80,580 140,615 140,685 80,720 20,685 20,615" stroke="white" stroke-width="1"/>
+    <polygon points="200,580 260,615 260,685 200,720 140,685 140,615" stroke="white" stroke-width="1"/>
+    <polygon points="320,580 380,615 380,685 320,720 260,685 260,615" stroke="white" stroke-width="1"/>
+    <polygon points="440,580 500,615 500,685 440,720 380,685 380,615" stroke="white" stroke-width="1"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-tag">Desarrollo de Franquicias</div>
+    <h1>Transformamos tu empresa en un <span>modelo escalable</span> y <em>replicable</em></h1>
+    <p class="hero-desc">Acompañamos a empresas con potencial a convertirse en franquicias exitosas. Desde la validación del modelo hasta la expansión en todo LATAM, con metodología probada en más de 16 años.</p>
+    <div class="hero-btns">
+      <a href="https://gestion.384inversiones.com/altadiagnostico/aDVSSG9MSHdoVUdObXhRNWxRa1o=" class="btn-primary">Solicitar diagnóstico gratuito</a>
+      <a href="#pilares" class="btn-outline">Ver el programa →</a>
+    </div>
+    <div class="hero-award">
+      <div class="award-icon">🏆</div>
+      <p><strong>4 años consecutivos · Mejor empresa especialista en franquicias</strong>Distinción otorgada por la Cámara de Franquicias de Córdoba.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section id="que-es">
+  <div class="section-label">Desarrollo de Franquicias</div>
+  <div class="section-title">¿Tu negocio tiene <span>potencial de franquicia?</span></div>
+  <p class="section-sub">Si tu modelo de negocio funciona y tiene resultados comprobados, podemos convertirlo en una franquicia profesional lista para expandirse.</p>
+  <div class="que-grid">
+    <div>
+      <div class="que-visual-inner">
+        <div class="que-stat-row">
+          <div class="que-stat"><strong>+16</strong><span>Años desarrollando franquicias</span></div>
+          <div class="que-stat"><strong>12</strong><span>Países con presencia</span></div>
+        </div>
+        <div class="que-stat-row">
+          <div class="que-stat"><strong>6</strong><span>Meses para convertir tu empresa</span></div>
+          <div class="que-stat"><strong>+1200</strong><span>Proyectos en América y Europa</span></div>
+        </div>
+        <div class="que-pill-row">
+          <div class="que-pill accent">Modelo validado</div>
+          <div class="que-pill">Manuales operativos</div>
+          <div class="que-pill">Estructura legal</div>
+          <div class="que-pill">Expansión LATAM</div>
+        </div>
+      </div>
+    </div>
+    <div class="que-text">
+      <p>El <strong>Desarrollo de Franquicias</strong> de 384 es un proceso integral que transforma tu negocio en un modelo replicable, profesional y atractivo para inversores.</p>
+      <p>No se trata solo de armar un manual: construimos contigo la estructura completa para que tu marca pueda crecer de manera ordenada, rentable y sostenible en el tiempo.</p>
+      <ul class="check-list">
+        <li>Tu modelo de negocio sistematizado y documentado</li>
+        <li>Estructura legal adaptada a cada mercado</li>
+        <li>Franquiciados seleccionados y capacitados</li>
+        <li>Expansión en Argentina y toda la región</li>
+        <li>Acompañamiento en cada etapa del proceso</li>
+      </ul>
+      <a href="https://wa.me/543518684146" class="btn-primary" style="margin-top:0.5rem;">Hablar con un consultor</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4 PILARES -->
+<section id="pilares">
+  <div class="section-label">Los 4 pilares del programa</div>
+  <div class="section-title">¿Cómo <span>convertimos</span> tu empresa?</div>
+  <p class="section-sub">Un programa completo que cubre todas las dimensiones necesarias para construir una franquicia sólida y escalable.</p>
+  <div class="pilares-grid">
+    <div class="pilar-card">
+      <div class="pilar-top-bar"></div>
+      <div class="pilar-num">Pilar 01</div>
+      <h3>Creación y Validación del Modelo de Franquicia</h3>
+      <p>Analizamos tu negocio, validamos su replicabilidad y diseñamos el modelo que mejor se adapta a tu empresa y mercado objetivo.</p>
+      <ul>
+        <li>Diagnóstico de franquiciabilidad del negocio</li>
+        <li>Definición del modelo (formato, inversión, royalties)</li>
+        <li>Análisis de viabilidad económica para el franquiciado</li>
+        <li>Validación del modelo con unidades piloto</li>
+        <li>Diseño del paquete de franquicia</li>
+      </ul>
+    </div>
+    <div class="pilar-card">
+      <div class="pilar-top-bar"></div>
+      <div class="pilar-num">Pilar 02</div>
+      <h3>Manuales, Procesos y Estructura Legal</h3>
+      <p>Documentamos cada aspecto operativo y construimos la estructura legal para proteger tu marca y formalizar la relación con franquiciados.</p>
+      <ul>
+        <li>Manual de operaciones y procedimientos</li>
+        <li>Manual de identidad y uso de marca</li>
+        <li>Manual de capacitación para franquiciados</li>
+        <li>Contratos de franquicia y carta de intención</li>
+        <li>Registro y protección de marca en LATAM</li>
+      </ul>
+    </div>
+    <div class="pilar-card">
+      <div class="pilar-top-bar"></div>
+      <div class="pilar-num">Pilar 03</div>
+      <h3>Expansión Comercial y Ventas</h3>
+      <p>Desarrollamos la estrategia comercial para atraer y cerrar franquiciados calificados que se conviertan en embajadores de tu marca.</p>
+      <ul>
+        <li>Estrategia de captación de franquiciados</li>
+        <li>Material de ventas y pitch de franquicia</li>
+        <li>Proceso de selección y evaluación de candidatos</li>
+        <li>Plan de apertura y acompañamiento inicial</li>
+        <li>Presencia en ferias y eventos del sector</li>
+      </ul>
+    </div>
+    <div class="pilar-card">
+      <div class="pilar-top-bar"></div>
+      <div class="pilar-num">Pilar 04</div>
+      <h3>Franquicias en Todo LATAM</h3>
+      <p>Con presencia en 12 países, te acompañamos en la internacionalización adaptando el modelo a cada mercado regional.</p>
+      <ul>
+        <li>Adaptación del modelo a mercados LATAM</li>
+        <li>Red de aliados comerciales en cada país</li>
+        <li>Gestión de franquiciados internacionales</li>
+        <li>Estrategia de entrada por país o región</li>
+        <li>Soporte continuo post-apertura</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- LATAM -->
+<section id="latam">
+  <div class="section-label">Presencia internacional</div>
+  <div class="section-title">Franquicias en <span>todo LATAM</span> y Europa</div>
+  <p class="section-sub">Tu marca puede llegar a donde no imaginás. Tenemos aliados y experiencia en 12 países.</p>
+  <div class="latam-grid">
+    <div>
+      <div class="countries-grid">
+        <div class="country-chip"><span class="country-flag">🇦🇷</span><div class="country-name">Argentina</div></div>
+        <div class="country-chip"><span class="country-flag">🇺🇾</span><div class="country-name">Uruguay</div></div>
+        <div class="country-chip"><span class="country-flag">🇨🇱</span><div class="country-name">Chile</div></div>
+        <div class="country-chip"><span class="country-flag">🇧🇷</span><div class="country-name">Brasil</div></div>
+        <div class="country-chip"><span class="country-flag">🇵🇾</span><div class="country-name">Paraguay</div></div>
+        <div class="country-chip"><span class="country-flag">🇧🇴</span><div class="country-name">Bolivia</div></div>
+        <div class="country-chip"><span class="country-flag">🇵🇪</span><div class="country-name">Perú</div></div>
+        <div class="country-chip"><span class="country-flag">🇨🇴</span><div class="country-name">Colombia</div></div>
+        <div class="country-chip"><span class="country-flag">🇲🇽</span><div class="country-name">México</div></div>
+        <div class="country-chip"><span class="country-flag">🇨🇷</span><div class="country-name">Costa Rica</div></div>
+        <div class="country-chip"><span class="country-flag">🇪🇨</span><div class="country-name">Ecuador</div></div>
+        <div class="country-chip"><span class="country-flag">🇪🇸</span><div class="country-name">España</div></div>
+      </div>
+    </div>
+    <div class="latam-text">
+      <p>384 cuenta con una red consolidada de <strong>aliados comerciales y franquiciados</strong> en toda América Latina y Europa. No te mandamos solo a explorar: te acompañamos con estructura real en cada mercado.</p>
+      <p>Cada país tiene sus particularidades legales, culturales y comerciales. Nuestro equipo adapta el modelo para que funcione localmente sin perder la esencia de tu marca.</p>
+      <div class="latam-highlight">
+        <p><strong>¿Tu negocio ya funciona en Argentina?</strong><br>Podemos ayudarte a replicarlo en toda la región en menos tiempo del que imaginás.</p>
+      </div>
+      <a href="https://wa.me/543518684146" class="btn-primary" style="margin-top:1.5rem; display:inline-block;">Quiero expandirme →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="section-label">Metodología</div>
+  <div class="section-title">El camino de <span>franquicia paso a paso</span></div>
+  <p class="section-sub">Un proceso claro, ordenado y acompañado en cada etapa para convertir tu negocio en menos de 6 meses.</p>
+  <div class="proceso-timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot">1</div>
+      <div class="timeline-content">
+        <span class="timeline-tag" style="background:#fff0ed; color:var(--orange);">Semanas 1–2</span>
+        <h4>Diagnóstico de franquiciabilidad</h4>
+        <p>Analizamos en profundidad tu negocio para determinar si está listo para convertirse en franquicia y qué ajustes necesita antes de comenzar.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">2</div>
+      <div class="timeline-content">
+        <span class="timeline-tag" style="background:#e8f6fb; color:var(--teal);">Semanas 3–6</span>
+        <h4>Diseño del modelo de franquicia</h4>
+        <p>Definimos el formato, inversión inicial, royalties, territorios y todos los aspectos económicos del modelo que ofrecerás a tus franquiciados.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">3</div>
+      <div class="timeline-content">
+        <span class="timeline-tag" style="background:#e3f1f5; color:var(--teal-dark);">Semanas 7–14</span>
+        <h4>Manualización y estructura legal</h4>
+        <p>Documentamos los procesos operativos y construimos la estructura legal con contratos y protección de marca adaptados a cada mercado.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">4</div>
+      <div class="timeline-content">
+        <span class="timeline-tag" style="background:#eef2ff; color:var(--blue);">Semanas 15–20</span>
+        <h4>Estrategia comercial y captación</h4>
+        <p>Desarrollamos el plan de ventas, los materiales de presentación y los canales de captación de franquiciados calificados.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">5</div>
+      <div class="timeline-content">
+        <span class="timeline-tag" style="background:#f0f1f4; color:var(--dark);">Semana 21+</span>
+        <h4>Apertura y expansión</h4>
+        <p>Acompañamos la apertura de las primeras unidades franquiciadas y definimos la hoja de ruta para la expansión regional e internacional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="section-label">Lo que dicen nuestros clientes</div>
+  <div class="section-title">Empresas que ya <span>son franquicia</span></div>
+  <p class="section-sub">Marcas que confiaron en 384 y hoy tienen redes de franquicias en expansión.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <p class="testi-text">Hoy estamos muy contentos porque ya superamos las 60 franquicias en un año y medio, casi dos años. Con un crecimiento que no esperábamos y la verdad fue un trabajo difícil pero muy lindo ver el resultado de esta manera.</p>
+      <div class="testi-author">
+        <img src="https://384group.online/wp-content/uploads/2025/07/benjamin.webp" alt="Benjamín Maccio">
+        <div><div class="name">Benjamín Maccio</div><div class="company">Viajes TDH — +60 franquicias</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">Trabajamos y creamos un plan de negocios con proyección internacional, manual de marca, entre otros. Para lograr así que la empresa esté lista para ser una franquiciante líder en su rubro. Muy agradecido por el equipo de trabajo.</p>
+      <div class="testi-author">
+        <img src="https://384group.online/wp-content/uploads/2026/03/testimonio03.webp" alt="Juan Pablo Ponce">
+        <div><div class="name">Juan Pablo Ponce</div><div class="company">Avsim — Expansión internacional</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">Fue una experiencia muy gratificante en lo personal y lo profesional porque me sirvió para unir muchas ideas que tenía y descubrir si estaban bien orientadas, si había que corregirlas, y por supuesto el surgimiento de ideas nuevas.</p>
+      <div class="testi-author">
+        <img src="https://384group.online/wp-content/uploads/2025/07/red2.webp" alt="Mauro Perrota">
+        <div><div class="name">Mauro Perrota</div><div class="company">Red Line</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <p class="testi-text">Queremos destacar el trabajo que venimos haciendo con 384, que nos ha permitido llevar adelante la profesionalización de nuestro equipo e implementar un plan estratégico con excelentes resultados.</p>
+      <div class="testi-author">
+        <img src="https://384group.online/wp-content/uploads/2025/07/gustavo.webp" alt="Gustavo Mallea">
+        <div><div class="name">Gustavo Mallea</div><div class="company">Cervantes</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="clientes">
+  <div class="section-label">Marcas que confían en nosotros</div>
+  <div class="section-title">Marcas que <span>crecen con 384</span></div>
+  <div class="logos-strip">
+    <img src="https://384group.online/wp-content/uploads/2025/07/cervantes-1.webp" alt="Cervantes">
+    <img src="https://384group.online/wp-content/uploads/2025/07/tdh.webp" alt="Viajes TDH">
+    <img src="https://384group.online/wp-content/uploads/2025/07/avs.webp" alt="Avsim">
+    <img src="https://384group.online/wp-content/uploads/2025/07/red.webp" alt="Red Line">
+    <img src="https://384group.online/wp-content/uploads/2025/07/grido.webp" alt="Grido" onerror="this.style.display='none'">
+    <img src="https://384group.online/wp-content/uploads/2025/07/weiss.webp" alt="Weiss" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <h2>¿Tu negocio está listo para<br><span>convertirse en franquicia?</span></h2>
+    <p>La primera reunión de diagnóstico es sin cargo. Hablemos de tu empresa y su potencial de expansión.</p>
+    <div class="cta-btns">
+      <a href="https://gestion.384inversiones.com/altadiagnostico/aDVSSG9MSHdoVUdObXhRNWxRa1o=" class="btn-white">Solicitar diagnóstico gratuito</a>
+      <a href="https://wa.me/543518684146" class="btn-primary">Escribirnos por WhatsApp</a>
+    </div>
+    <p class="cta-note">Sin compromiso · Primera reunión sin cargo · Respondemos en menos de 24hs</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img src="https://384group.online/wp-content/uploads/2025/07/logo384.svg" alt="384 Impulsores de Negocios"
+       onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+  <span style="display:none; color:var(--dark); font-size:1.2rem; font-weight:900;">384 Impulsores de Negocios</span>
+  <p>© 2026 384 Impulsores de Negocios · <a href="https://384group.online" style="color:var(--teal-light); text-decoration:none;">www.384group.online</a></p>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/384impulsoresdenegocios" target="_blank">Instagram</a>
+    <a href="https://www.linkedin.com/company/384-impulsoresdesnegocios" target="_blank">LinkedIn</a>
+    <a href="https://wa.me/543518684146" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', function() {
+    var isOpen = mobileMenu.classList.contains('is-open');
+    if (isOpen) {
+      closeMenu();
+    } else {
+      mobileMenu.classList.add('is-open');
+      hamburger.classList.add('is-open');
+    }
+  });
+
+  function closeMenu() {
+    mobileMenu.classList.remove('is-open');
+    hamburger.classList.remove('is-open');
+  }
+
+  window.addEventListener('scroll', function() {
+    if (mobileMenu.classList.contains('is-open')) closeMenu();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>
+</body>
+</html>
